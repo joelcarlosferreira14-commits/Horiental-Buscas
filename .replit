@@ -1,0 +1,37 @@
+modules = ["nodejs-24", "postgresql-16"]
+
+[[artifacts]]
+id = "artifacts/api-server"
+
+[[artifacts]]
+id = "artifacts/mockup-sandbox"
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[nix]
+channel = "stable-25_05"
+packages = ["zip"]
+
+[userenv]
+
+[userenv.shared]
+NOVA_API_KEY = "d253d51aa1dec2ff6abc46c7d715e3ae"
+ISK2_API_TOKEN = "FlgWucQNZWlRAayfsKwxmwzCP4IZcHfjxw9vWC1jWgc"
+PROMISSE_API_KEY = "sk_live_Nuv8I58dHH8mqZE1vzRMAuZuB+tA7LbEjXg/PxUgI8UGL7U1J116p5O/chni+Aejw5svzA9wCkh5CCVc8K564g=="
